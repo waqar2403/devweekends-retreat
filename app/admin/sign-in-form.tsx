@@ -6,10 +6,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { signIn } from "./actions";
 
-export function SignInForm() {
+/** Opens the admin panel after signing in, or `next` when it is given. */
+export function SignInForm({ next }: { next?: string }) {
   const [error, action, pending] = useActionState(signIn, null);
   return (
     <form action={action} className="paper mt-8 rounded-2xl border-3 border-ink bg-background p-5 sm:p-6">
+      {next && <input type="hidden" name="next" value={next} />}
       <Label htmlFor="password" className="text-base">
         Password
       </Label>

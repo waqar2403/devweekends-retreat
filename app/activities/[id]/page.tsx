@@ -2,7 +2,9 @@ import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { buttonVariants } from "@/components/ui/button";
 import { ACTIVITIES } from "@/lib/activities";
+import { cn } from "@/lib/utils";
 
 export const dynamicParams = false;
 export const revalidate = 300;
@@ -45,6 +47,17 @@ export default async function ActivityPage({ params }: PageProps<"/activities/[i
         <p className="max-w-[24ch] text-4xl leading-[1.08] font-semibold tracking-[-0.03em] text-balance sm:text-6xl">
           {activity.prompt}
         </p>
+        {activity.start && (
+          <Link
+            href={activity.start.href}
+            className={cn(
+              buttonVariants({ size: "lg" }),
+              "mt-6 bg-background text-foreground hover:bg-secondary focus-visible:border-ink focus-visible:ring-ink/50 sm:mt-8",
+            )}
+          >
+            {activity.start.label}
+          </Link>
+        )}
         <div className="mt-8 grid gap-10 border-t-2 border-ink/20 pt-8 sm:mt-10 sm:pt-10 md:grid-cols-2 md:gap-12">
           {activity.sections.map((section) => (
             <section key={section.title}>

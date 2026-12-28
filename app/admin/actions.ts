@@ -14,6 +14,8 @@ import {
 } from "@/lib/retreat";
 import { STATE_TAG, changeState } from "@/lib/store";
 
+const QUIZ_START = "/activities/rapid-fire-quiz/1";
+
 export type ActionResult = { ok: true; message: string } | { ok: false; message: string };
 
 /** A problem the admin can fix. The message is shown to them as it is. */
@@ -26,7 +28,8 @@ export async function signIn(_previous: string | null, form: FormData): Promise<
     return "That password is not right. Check it and try again.";
   }
   await startSession();
-  redirect("/admin");
+  // Only ever a page of this site: the form decides between these two.
+  redirect(form.get("next") === QUIZ_START ? QUIZ_START : "/admin");
 }
 
 export async function signOut() {

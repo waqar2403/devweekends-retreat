@@ -41,3 +41,7 @@ Local changes are saved in `.data/state.json`. They never touch the live site.
 ## Change the admin password
 
 Edit `ADMIN_PASSWORD` in the Vercel project under Settings, Environment Variables, then redeploy. Everyone who is signed in gets signed out.
+
+## Change the quiz questions
+
+This repository is public, so the questions and answers are not in the code. They are in `QUIZ_QUESTIONS` in the same Vercel settings, as a JSON list. `lib/quiz.ts` shows the fields. Redeploy after a change. Only somebody who is signed in as admin can open the questions.

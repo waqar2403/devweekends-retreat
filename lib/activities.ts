@@ -5,6 +5,8 @@ export type Activity = {
   minutes: number;
   /** The one line everybody should read first. */
   prompt: string;
+  /** A button on the page that starts the activity on the big screen. */
+  start?: { label: string; href: string };
   sections: { title: string; items: { title: string; text: string }[] }[];
 };
 
@@ -64,6 +66,7 @@ export const ACTIVITIES: Activity[] = [
     points: 20,
     minutes: 30,
     prompt: "15 questions, one at a time. The first team to answer correctly gets the point.",
+    start: { label: "Start the quiz", href: "/activities/rapid-fire-quiz/1" },
     sections: [
       {
         title: "Three categories",
