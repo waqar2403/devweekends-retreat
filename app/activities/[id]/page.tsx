@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { ACTIVITIES } from "@/lib/activities";
 import { cn } from "@/lib/utils";
+import { CodedMessages } from "./coded-messages";
 
 export const dynamicParams = false;
 export const revalidate = 300;
@@ -58,6 +59,7 @@ export default async function ActivityPage({ params }: PageProps<"/activities/[i
             {activity.start.label}
           </Link>
         )}
+        {activity.messages && <CodedMessages messages={activity.messages} />}
         <div className="mt-8 grid gap-10 border-t-2 border-ink/20 pt-8 sm:mt-10 sm:pt-10 md:grid-cols-2 md:gap-12">
           {activity.sections.map((section) => (
             <section key={section.title}>
