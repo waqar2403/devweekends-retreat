@@ -11,7 +11,7 @@ export function CodedMessages({ messages }: { messages: CodedMessage[] }) {
           <div className="mt-3">
             {hints.map((hint, j) => (
               <details key={hint} className="text-lg sm:text-xl">
-                <summary className="w-fit cursor-pointer rounded-lg py-2 font-semibold focus-visible:outline-3">
+                <summary className="w-fit cursor-pointer rounded-lg py-2 font-semibold focus-visible:outline-3 focus-visible:outline-ink">
                   Hint {j + 1}
                 </summary>
                 <p className="mb-2 rounded-lg bg-ink p-3 text-lime">{hint}</p>
