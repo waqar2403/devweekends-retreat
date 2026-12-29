@@ -8,32 +8,32 @@ const START: { name: string; color: ColorId; people: string[] }[] = [
   {
     name: "Team A",
     color: "orange",
-    people: ["Muhammad Anas Yasin", "Muhammad Hassaan Saleem", "Shaheer Amjad", "Muhammad Talha Atif", "Ameer Hamza"],
+    people: ["Muhammad Saqlain", "Muhammad Talha Atif", "Zain ul Abedin", "Talha Amjad"],
   },
   {
     name: "Team B",
     color: "teal",
-    people: ["Zain ul Abedin", "Muhammad Waqar", "Muhammad Taimoor", "Abdul Rehman", "Faisal Misbah"],
+    people: ["Muhammad Toqeer", "Muhammad Waqar", "Ameer Hamza", "Usama Razzaq"],
   },
   {
     name: "Team C",
     color: "yellow",
-    people: ["Ali Shair", "Muhammad Toqeer", "Shafiq Ur Rehman", "Midhat Kazmi", "Abou Bakar"],
+    people: ["Wajahat Islam Gul", "Abdullah Kazmi", "Muhammad Taimoor", "Shaheer Amjad"],
   },
   {
     name: "Team D",
     color: "pink",
-    people: ["Muhammad Junaid Shaukat", "Wajahat Islam Gul", "Talha Amjad", "Usama Razzaq", "Kamran Haq"],
+    people: ["Midhat Kazmi", "Muhammad Junaid Shaukat", "Muhammad Salman", "Muhammad Anas Yasin", "Faisal Misbah"],
   },
   {
     name: "Team E",
     color: "lime",
-    people: ["Abdullah Kazmi", "Muhammad Aqib", "Muhammad Salman", "Tahira Batool", "Muhammad Saqlain"],
+    people: ["Muhammad Hassaan Saleem", "Muhammad Ans Khan", "Muhammad Aqib", "Ali Shair"],
   },
   {
     name: "Team F",
     color: "cream",
-    people: ["Sheraz Hussain", "Asad", "Muhammad Ans Khan", "Abdul Moiz", "Moeez Ahmad"],
+    people: ["Kamran Haq", "Shafiq Ur Rehman", "Tahira Batool", "Asad"],
   },
 ];
 
