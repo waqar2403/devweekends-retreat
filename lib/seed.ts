@@ -18,7 +18,7 @@ const START: { name: string; color: ColorId; people: string[] }[] = [
   {
     name: "Furqan",
     color: "yellow",
-    people: ["Wajahat Islam Gul", "Abdullah Kazmi", "Muhammad Taimoor", "Shaheer Amjad"],
+    people: ["Abdullah Kazmi", "Muhammad Taimoor", "Shaheer Amjad"],
   },
   {
     name: "Qalam",
