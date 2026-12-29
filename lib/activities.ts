@@ -1,5 +1,3 @@
-export type CodedMessage = { text: string; hints: string[] };
-
 export type Activity = {
   id: string;
   name: string;
@@ -9,8 +7,8 @@ export type Activity = {
   prompt: string;
   /** A button on the page that starts the activity on the big screen. */
   start?: { label: string; href: string };
-  /** Coded messages, one for each team. The hints go with the challenges, in order. */
-  messages?: CodedMessage[];
+  /** Coded messages, which the host shares out between the teams. */
+  messages?: string[];
   sections: { title: string; items: { title: string; text: string }[] }[];
 };
 
@@ -95,75 +93,21 @@ export const ACTIVITIES: Activity[] = [
     name: "Decode the Secret Message",
     points: 30,
     minutes: 30,
-    prompt: "Your team gets a secret message. Decode it, and earn hints if you are stuck.",
+    prompt: "Your team gets a secret message. Decode it, then do what it asks.",
     messages: [
-      {
-        text: "MPUK GLLZOHU IOHP HUK ALSS OPT AOL ADV XBHSPAPLZ PU ZBYHO HS XHZHZ HFHO ADLUAF ZPE",
-        hints: [
-          "Every letter is shifted by the same number.",
-          "The first word is FIND.",
-          "Move every letter back by 7.",
-        ],
-      },
-      {
-        text: "KNSI EJJXMFS GMFN FSI YJQQ MNR BMFY XZWFM FQ MZOZWFY FDFM YJS HFQQX YMJ GJQNJAJWX",
-        hints: [
-          "Every letter is shifted by the same number.",
-          "The first word is FIND.",
-          "Move every letter back by 5.",
-        ],
-      },
-      {
-        text: "ORWM INNBQJW KQJR JWM CNUU QRV FQJC LXVNB FRCQ QJAMBQRY RW BDAJQ JBQ BQJAQ JHJQ BRG",
-        hints: [
-          "Every letter is shifted by the same number.",
-          "The first word is FIND.",
-          "Move every letter back by 9.",
-        ],
-      },
-      {
-        text: "FITIS IAWSU NNOER DDTEA ZTHAH EEICA ELNHL SLGOA HHSTS AIWHR NMEEX BTARX HHDIX AEVNX",
-        hints: [
-          "No letter was changed, only moved.",
-          "The first word is FIND.",
-          "Read the first letter of every group, then the second letter of every group, and so on.",
-        ],
-      },
-      {
-        text: "FEEA ILCA NLIY DHDA ZIEH EMIT EHNH SOSI HWUR ABRT NEAY BLHE HIAI AESG IVHH AEST NRHX DSUX TDRX",
-        hints: [
-          "No letter was changed, only moved.",
-          "The first word is FIND.",
-          "Read the first letter of every group, then the second letter of every group, and so on.",
-        ],
-      },
-      {
-        text: "FAHHWM IIEEIA NATLTI DNWPHD ZDOEIA ETTANH EEHCSA SLIHUY HLNORA AHGTAH NISHHT BMTEAW HTORLO",
-        hints: [
-          "No letter was changed, only moved.",
-          "The first word is FIND.",
-          "Read the first letter of every group, then the second letter of every group, and so on.",
-        ],
-      },
+      "MPUK GLLZOHU IOHP HUK ALSS OPT AOL ADV XBHSPAPLZ PU ZBYHO HS XHZHZ HFHO ADLUAF ZPE",
+      "KNSI EJJXMFS GMFN FSI YJQQ MNR BMFY XZWFM FQ MZOZWFY FDFM YJS HFQQX YMJ GJQNJAJWX",
+      "ORWM INNBQJW KQJR JWM CNUU QRV FQJC LXVNB FRCQ QJAMBQRY RW BDAJQ JBQ BQJAQ JHJQ BRG",
+      "FITIS IAWSU NNOER DDTEA ZTHAH EEICA ELNHL SLGOA HHSTS AIWHR NMEEX BTARX HHDIX AEVNX",
+      "FEEA ILCA NLIY DHDA ZIEH EMIT EHNH SOSI HWUR ABRT NEAY BLHE HIAI AESG IVHH AEST NRHX DSUX TDRX",
+      "FAHHWM IIEEIA NATLTI DNWPHD ZDOEIA ETTANH EEHCSA SLIHUY HLNORA AHGTAH NISHHT BMTEAW HTORLO",
     ],
     sections: [
-      {
-        title: "Three hints, three challenges",
-        items: [
-          {
-            title: "Hint 1: Words of appreciation",
-            text: "One team member praises every other teammate, with 2 to 3 genuine sentences each.",
-          },
-          { title: "Hint 2: Push-ups", text: "One team member completes 15 push-ups." },
-          { title: "Hint 3: Team plank", text: "The entire team holds a plank together for 1 minute." },
-        ],
-      },
       {
         title: "How it runs",
         items: [
           { title: "Your message", text: "The host gives each team a number. Work on the message with that number." },
           { title: "Decode", text: "Work out what the message says, then do what it asks." },
-          { title: "Unlock", text: "Call the host when you are ready. They watch your challenge, then open the hint under your message." },
         ],
       },
     ],

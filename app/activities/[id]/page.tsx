@@ -62,9 +62,10 @@ export default async function ActivityPage({ params }: PageProps<"/activities/[i
         {activity.messages && <CodedMessages messages={activity.messages} />}
         <div className="mt-8 grid gap-10 border-t-2 border-ink/20 pt-8 sm:mt-10 sm:pt-10 md:grid-cols-2 md:gap-12">
           {activity.sections.map((section) => (
-            <section key={section.title}>
+            // A section on its own takes the full width, with its items side by side.
+            <section key={section.title} className="group md:only:col-span-2">
               <h2 className="text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">{section.title}</h2>
-              <dl className="mt-5 flex flex-col gap-5">
+              <dl className="mt-5 grid gap-5 md:group-only:grid-cols-2 md:group-only:gap-12">
                 {section.items.map((item) => (
                   <div key={item.title}>
                     <dt className="text-xl font-semibold sm:text-2xl">{item.title}</dt>
