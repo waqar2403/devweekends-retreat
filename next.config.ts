@@ -9,6 +9,14 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    return [
+      // Short enough to type from the big screen.
+      { source: "/quiz", destination: "/activities/rapid-fire-quiz/play", permanent: false },
+      // Where the host's questions used to be.
+      { source: "/activities/rapid-fire-quiz/:number(\\d{1,2})/:view*", destination: "/activities/rapid-fire-quiz/host", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

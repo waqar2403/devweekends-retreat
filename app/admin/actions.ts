@@ -14,7 +14,7 @@ import {
 } from "@/lib/retreat";
 import { STATE_TAG, changeState } from "@/lib/store";
 
-const QUIZ_START = "/activities/rapid-fire-quiz/1";
+const QUIZ_START = "/activities/rapid-fire-quiz/host";
 
 export type ActionResult = { ok: true; message: string } | { ok: false; message: string };
 

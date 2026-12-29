@@ -4,6 +4,8 @@
 
 /* One look for everyone. Without this, dark: classes would follow the phone setting. */
 @custom-variant dark (&:is(.dark *));
+/* Screens with room for the largest quiz text. */
+@custom-variant tall (@media (min-height: 860px));
 
 /* Colours sampled from the retreat banner. */
 :root {

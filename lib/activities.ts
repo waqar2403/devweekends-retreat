@@ -5,7 +5,7 @@ export type Activity = {
   minutes: number;
   /** The one line everybody should read first. */
   prompt: string;
-  /** A button on the page that starts the activity on the big screen. */
+  /** A button on the page that opens the activity. */
   start?: { label: string; href: string };
   /** Coded messages, which the host shares out between the teams. */
   messages?: string[];
@@ -67,8 +67,8 @@ export const ACTIVITIES: Activity[] = [
     name: "Rapid-Fire Quiz",
     points: 20,
     minutes: 30,
-    prompt: "15 questions, one at a time. The first team to answer correctly gets the point.",
-    start: { label: "Start the quiz", href: "/activities/rapid-fire-quiz/1" },
+    prompt: "15 questions, 30 seconds each. Answer right and fast to score more.",
+    start: { label: "Join the quiz", href: "/activities/rapid-fire-quiz/play" },
     sections: [
       {
         title: "Three categories",
@@ -81,9 +81,9 @@ export const ACTIVITIES: Activity[] = [
       {
         title: "How it runs",
         items: [
-          { title: "Question", text: "Each question goes on the screen for every team at once." },
-          { title: "Score", text: "One point for the first team with the right answer." },
-          { title: "Win", text: "The team with the highest score wins." },
+          { title: "Join", text: "Open the quiz on your phone and pick your team." },
+          { title: "Answer", text: "Tap an answer before the 30 seconds end. A team's first answer is final." },
+          { title: "Score", text: "A right answer is worth 1,000 points at the start and 500 at the end. The highest score wins." },
         ],
       },
     ],

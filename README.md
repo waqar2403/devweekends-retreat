@@ -26,12 +26,12 @@ echo "ADMIN_PASSWORD=choose-something-long" > .env.local
 npm run dev
 ```
 
-Local changes are saved in `.data/state.json`. They never touch the live site.
+Local changes are saved in `.data/`. They never touch the live site.
 
 ## How it works
 
 - **Starting data** is in `lib/seed.ts`. It is only used until an admin saves the first change. Keep emails and phone numbers out of it.
-- **Saved data** on Vercel is one JSON file in a private Vercel Blob store connected to the project.
+- **Saved data** on Vercel is JSON files in a private Vercel Blob store connected to the project: one for the teams, one for the quiz, and one for each quiz answer.
 - **Public pages are cached** and rebuilt when an admin saves, so a crowd watching the leaderboard does not use up storage reads.
 - **Colours** are in `lib/retreat.ts`. No two teams share one, so picking a colour that is taken swaps the two teams.
 - **Activities** are in `lib/activities.ts`, in the order they are played.
@@ -44,4 +44,13 @@ Edit `ADMIN_PASSWORD` in the Vercel project under Settings, Environment Variable
 
 ## Change the quiz questions
 
-This repository is public, so the questions and answers are not in the code. They are in `QUIZ_QUESTIONS` in the same Vercel settings, as a JSON list. `lib/quiz.ts` shows the fields. Redeploy after a change. Only somebody who is signed in as admin can open the questions.
+This repository is public, so the questions and answers are not in the code. They are in `QUIZ_QUESTIONS` in the same Vercel settings, as a JSON list. `lib/quiz.ts` shows the fields. Redeploy after a change. Nobody can see a question before the host shows it.
+
+## Run the quiz
+
+1. Open `/activities/rapid-fire-quiz/host` on the big screen and sign in with the admin password.
+2. Each team opens `/quiz` on a phone and picks its team. Everything is private at this point.
+3. Press **Continue**. The question goes to every phone, then the options open for 30 seconds. The right answer shows when the time is up.
+4. Press **Continue** for each question. The podium comes after the last one.
+
+The quiz has its own scores. Add the activity points to the winners in the admin panel. **Start over** clears the quiz scores and makes the questions private again.
