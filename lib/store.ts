@@ -2,7 +2,7 @@ import "server-only";
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { BlobPreconditionFailedError, get, put } from "@vercel/blob";
+import { BlobNotFoundError, BlobPreconditionFailedError, get, head, put } from "@vercel/blob";
 import { unstable_cache } from "next/cache";
 import type { RetreatState } from "./retreat";
 import { SEED } from "./seed";
@@ -26,10 +26,20 @@ function usesBlob() {
 
 async function readSnapshot(): Promise<Snapshot> {
   if (usesBlob()) {
+    // The ETag has to come from head(). The one on a download can differ from the stored
+    // one, and then every save is refused. Reading it first is safe: if someone saves
+    // before the download, the write is refused and changeState tries again.
+    let etag: string;
+    try {
+      etag = (await head(BLOB_PATH)).etag;
+    } catch (error) {
+      if (error instanceof BlobNotFoundError) return { state: SEED, etag: null };
+      throw error;
+    }
     const result = await get(BLOB_PATH, { access: "private", useCache: false });
-    if (!result || result.statusCode !== 200) return { state: SEED, etag: null };
-    const state = (await new Response(result.stream).json()) as RetreatState;
-    return { state, etag: result.blob.etag };
+    // Never fall back to the starting teams here: saving them would wipe the real ones.
+    if (!result || result.statusCode !== 200) throw new Error("The saved teams could not be read.");
+    return { state: (await new Response(result.stream).json()) as RetreatState, etag };
   }
 
   try {
