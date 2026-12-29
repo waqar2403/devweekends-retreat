@@ -6,32 +6,32 @@ import type { ColorId, RetreatState } from "./retreat";
  */
 const START: { name: string; color: ColorId; people: string[] }[] = [
   {
-    name: "Team A",
+    name: "Badr",
     color: "orange",
-    people: ["Muhammad Saqlain", "Muhammad Talha Atif", "Zain ul Abedin", "Talha Amjad"],
+    people: ["Muhammad Saqlain", "Muhammad Talha Atif", "Zain ul Abedin"],
   },
   {
-    name: "Team B",
+    name: "Fath",
     color: "teal",
-    people: ["Muhammad Toqeer", "Muhammad Waqar", "Ameer Hamza", "Usama Razzaq"],
+    people: ["Muhammad Toqeer", "Ameer Hamza", "Usama Razzaq"],
   },
   {
-    name: "Team C",
+    name: "Furqan",
     color: "yellow",
     people: ["Wajahat Islam Gul", "Abdullah Kazmi", "Muhammad Taimoor", "Shaheer Amjad"],
   },
   {
-    name: "Team D",
+    name: "Qalam",
     color: "pink",
     people: ["Midhat Kazmi", "Muhammad Junaid Shaukat", "Muhammad Salman", "Muhammad Anas Yasin", "Faisal Misbah"],
   },
   {
-    name: "Team E",
+    name: "Burhan",
     color: "lime",
-    people: ["Muhammad Hassaan Saleem", "Muhammad Ans Khan", "Muhammad Aqib", "Ali Shair"],
+    people: ["Muhammad Hassaan Saleem", "Muhammad Aqib", "Ali Shair"],
   },
   {
-    name: "Team F",
+    name: "Ihsan",
     color: "cream",
     people: ["Kamran Haq", "Shafiq Ur Rehman", "Tahira Batool", "Asad"],
   },
