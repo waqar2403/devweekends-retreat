@@ -81,13 +81,13 @@ export function RowActions({
   );
 }
 
-/** Cancel and Save, for the bottom of an edit form. */
-export function EditButtons({ disabled }: { disabled: boolean }) {
+/** Cancel and Save, for the bottom of a form in a dialog. */
+export function EditButtons({ disabled, label = "Save" }: { disabled: boolean; label?: string }) {
   return (
     <div className="flex justify-end gap-3">
       <DialogClose render={<Button variant="outline" className="border-input" />}>Cancel</DialogClose>
       <Button type="submit" disabled={disabled}>
-        Save
+        {label}
       </Button>
     </div>
   );

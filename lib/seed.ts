@@ -8,7 +8,7 @@ const START: { name: string; color: ColorId; people: string[] }[] = [
   {
     name: "Badr",
     color: "orange",
-    people: ["Muhammad Saqlain", "Muhammad Talha Atif", "Zain ul Abedin"],
+    people: ["Muhammad Saqlain", "Muhammad Talha Atif", "Zain ul Abedin", "Faisal Misbah"],
   },
   {
     name: "Fath",
@@ -23,7 +23,7 @@ const START: { name: string; color: ColorId; people: string[] }[] = [
   {
     name: "Qalam",
     color: "pink",
-    people: ["Midhat Kazmi", "Muhammad Junaid Shaukat", "Muhammad Salman", "Muhammad Anas Yasin", "Faisal Misbah"],
+    people: ["Midhat Kazmi", "Muhammad Junaid Shaukat", "Muhammad Salman", "Muhammad Anas Yasin"],
   },
   {
     name: "Burhan",
