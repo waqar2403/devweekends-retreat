@@ -11,24 +11,19 @@ const START: { name: string; color: ColorId; people: string[] }[] = [
     people: ["Muhammad Saqlain", "Muhammad Talha Atif", "Zain ul Abedin", "Faisal Misbah"],
   },
   {
-    name: "Fath",
-    color: "teal",
-    people: ["Muhammad Toqeer", "Ameer Hamza", "Usama Razzaq"],
-  },
-  {
     name: "Furqan",
     color: "yellow",
-    people: ["Abdullah Kazmi", "Muhammad Taimoor", "Shaheer Amjad"],
+    people: ["Abdullah Kazmi", "Muhammad Taimoor", "Shaheer Amjad", "Muhammad Toqeer"],
   },
   {
     name: "Qalam",
     color: "pink",
-    people: ["Midhat Kazmi", "Muhammad Junaid Shaukat", "Muhammad Salman", "Muhammad Anas Yasin"],
+    people: ["Midhat Kazmi", "Muhammad Junaid Shaukat", "Muhammad Salman", "Muhammad Anas Yasin", "Ameer Hamza"],
   },
   {
     name: "Burhan",
     color: "lime",
-    people: ["Muhammad Hassaan Saleem", "Muhammad Aqib", "Ali Shair"],
+    people: ["Muhammad Hassaan Saleem", "Muhammad Aqib", "Ali Shair", "Usama Razzaq"],
   },
   {
     name: "Ihsan",
